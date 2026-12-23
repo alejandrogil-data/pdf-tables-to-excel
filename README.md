@@ -9,6 +9,12 @@ python extract.py --in invoices/ --out invoices.xlsx
 
 ## What you get
 
+![Fields sheet: one row per PDF with invoice number, dates, total, vendor and customer](docs/sheet-1.png)
+
+![Line items from two invoices stacked on one sheet, with source file and page](docs/sheet-2.png)
+
+<sub>Pictures rendered from the sample workbook by the repository's own workflow (`.github/workflows/render-sample.yml`), so they always match the code.</sub>
+
 | Sheet | Content |
 |---|---|
 | `Fields` | One row per PDF: invoice number, date, due date, total, vendor, customer (patterns you can extend). |
