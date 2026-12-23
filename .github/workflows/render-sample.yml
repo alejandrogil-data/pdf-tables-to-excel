@@ -26,7 +26,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           sudo apt-get update -qq
-          sudo apt-get install -y -qq libreoffice-calc poppler-utils > /dev/null
+          sudo apt-get install -y -qq libreoffice-calc poppler-utils imagemagick > /dev/null
       - name: Tests
         run: python -m unittest discover -s tests -v
       - name: Build the sample workbook
