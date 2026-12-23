@@ -37,8 +37,9 @@ jobs:
         run: |
           mkdir -p docs
           soffice --headless --convert-to pdf --outdir docs examples/output.xlsx
-          pdftoppm -png -r 110 -f 1 -l 3 docs/output.pdf docs/sheet
+          pdftoppm -png -r 130 -f 1 -l 3 docs/output.pdf docs/sheet
           rm -f docs/output.pdf
+          mogrify -trim -bordercolor white -border 24 docs/sheet-*.png
           ls -la docs
       - name: Commit the pictures
         run: |

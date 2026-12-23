@@ -94,6 +94,8 @@ def parse_number(text: str):
         value = float(s)
     except ValueError:
         return None
+    if "." not in s and value.is_integer():
+        value = int(value)  # a quantity stays an integer; amounts keep their decimals
     return -value if negative else value
 
 
@@ -264,8 +266,17 @@ def _write_sheet(ws, header: list[str], rows: list[list]):
         c.fill, c.font, c.alignment = HEADER_FILL, HEADER_FONT, Alignment(vertical="center")
     for r in rows:
         ws.append(r)
+    for row in ws.iter_rows(min_row=2):
+        for cell in row:
+            if isinstance(cell.value, float):
+                cell.number_format = "#,##0.00"
     ws.freeze_panes = "A2"
     ws.auto_filter.ref = ws.dimensions
+    # Print setup: one page wide, landscape (also what LibreOffice uses to export a PDF).
+    ws.page_setup.orientation = "landscape"
+    ws.page_setup.fitToWidth = 1
+    ws.page_setup.fitToHeight = 0
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
     for i, name in enumerate(header, start=1):
         width = max([len(str(name))] + [len(str(r[i - 1])) for r in rows[:200] if i - 1 < len(r)])
         ws.column_dimensions[get_column_letter(i)].width = min(max(10, width + 2), 50)
